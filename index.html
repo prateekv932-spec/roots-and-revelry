@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Roots & Revelry — a modern Indian restaurant celebrating Indian roots with global flavours.">
+<title>Roots & Revelry | Indian Soul, Global Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17140f; --cream:#f7f1e7; --paper:#fffaf2; --terracotta:#a9472c;
+  --sage:#56634a; --gold:#c39a55; --muted:#746d63; --line:#ded4c5;
+  --shadow:0 18px 55px rgba(38,28,18,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+h1,h2,h3,h4{font-family:"Playfair Display",serif;line-height:1.1}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,92%);margin:auto}
+.eyebrow{font-size:.76rem;letter-spacing:.19em;text-transform:uppercase;color:var(--terracotta);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;border:1px solid transparent;font-weight:700;transition:.25s}
+.btn-primary{background:var(--terracotta);color:#fff}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(169,71,44,.25)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-light{background:rgba(255,255,255,.88);color:var(--ink)}
+.btn-outline{border-color:var(--ink);background:transparent}
+.navbar{position:fixed;z-index:50;top:0;left:0;width:100%;padding:15px 0;background:rgba(247,241,231,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(222,212,197,.6)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font-family:"Playfair Display",serif;font-size:1.35rem;font-weight:700;letter-spacing:.02em}
+.logo span{color:var(--terracotta)}
+.nav-links{display:flex;gap:25px;font-size:.9rem;font-weight:600}
+.nav-links a{opacity:.78}.nav-links a:hover{opacity:1;color:var(--terracotta)}
+.nav-actions{display:flex;gap:9px;align-items:center}
+.cart-pill{border:0;background:var(--ink);color:#fff;padding:10px 15px;border-radius:999px;font-weight:700}
+.menu-toggle{display:none;border:0;background:none;font-size:1.5rem}
+.hero{min-height:760px;padding:150px 0 80px;position:relative;overflow:hidden;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,13,9,.82) 0%,rgba(18,13,9,.5) 45%,rgba(18,13,9,.18) 100%),url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1800&q=85") center/cover}
+.hero-content{position:relative;color:#fff;max-width:680px}
+.hero h1{font-size:clamp(3.3rem,7vw,6.6rem);margin:16px 0 20px}
+.hero h1 em{color:#e4c48c;font-style:normal}
+.hero-copy{font-size:1.08rem;max-width:580px;color:#f3eee5}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0}
+.hero-meta{display:flex;gap:25px;flex-wrap:wrap;font-size:.9rem;color:#f4eee4}
+.hero-meta strong{display:block;color:#fff}
+.section{padding:100px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px}
+.section-head h2{font-size:clamp(2.3rem,4vw,3.7rem);margin-top:8px}
+.section-head p{max-width:510px;color:var(--muted)}
+.story-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:65px;align-items:center}
+.story-img{height:560px;border-radius:4px 70px 4px 70px;background:url("https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1000&q=85") center/cover;box-shadow:var(--shadow)}
+.story-copy h2{font-size:3.3rem;margin:12px 0 22px}
+.story-copy p{color:var(--muted);margin-bottom:16px}
+.signature{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.stat{padding:18px;background:rgba(255,255,255,.55);border:1px solid var(--line)}
+.stat strong{font-family:"Playfair Display",serif;font-size:1.8rem;display:block}
+.menu-section{background:var(--paper)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+.filter{border:1px solid var(--line);background:transparent;padding:10px 15px;border-radius:999px;font-weight:600;color:var(--muted)}
+.filter.active,.filter:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.menu-card{background:#fff;border:1px solid var(--line);overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.menu-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.food-img{height:210px;background-size:cover;background-position:center}
+.menu-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.menu-top{display:flex;justify-content:space-between;gap:15px;align-items:start}
+.menu-top h3{font-size:1.35rem}.price{font-weight:800;color:var(--terracotta);white-space:nowrap}
+.menu-body p{color:var(--muted);font-size:.9rem;margin:9px 0 14px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:17px}
+.tag{font-size:.68rem;padding:4px 8px;border-radius:999px;background:#f0eadf;color:#5d554b;font-weight:700}
+.tag.spicy{background:#f8e0d9;color:#9b3d26}
+.add-btn{margin-top:auto;border:1px solid var(--ink);background:transparent;border-radius:999px;padding:10px;font-weight:700}
+.add-btn:hover{background:var(--ink);color:#fff}
+.experience{background:var(--ink);color:#fff}
+.experience .eyebrow{color:#e1bd78}
+.experience-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:50px;align-items:center}
+.experience h2{font-size:3.5rem;margin:12px 0 20px}.experience p{color:#c9c0b5}
+.experience-cards{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.exp-card{min-height:210px;padding:25px;background-size:cover;background-position:center;display:flex;align-items:end;position:relative;overflow:hidden}
+.exp-card:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.exp-card div{position:relative;z-index:2}.exp-card h3{font-size:1.45rem}
+.booking{background:#eee5d7}
+.booking-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px}
+.booking-copy h2{font-size:3.3rem;margin:12px 0 20px}.booking-copy p{color:var(--muted)}
+.info-list{display:grid;gap:16px;margin-top:30px}.info-row{display:flex;gap:14px}.info-icon{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.booking-form{background:#fff;padding:32px;box-shadow:var(--shadow)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:7px;margin-bottom:14px}.field label{font-size:.8rem;font-weight:700}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fffaf3;padding:12px 13px;border-radius:8px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--terracotta)}
+.full{grid-column:1/-1}
+.reviews{background:var(--paper)}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{background:#fff;border:1px solid var(--line);padding:26px}
+.stars{color:var(--gold);letter-spacing:3px;margin-bottom:14px}.review p{color:#514b43;margin-bottom:18px}.review small{color:var(--muted);font-weight:700}
+.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.map{min-height:420px;background:url("https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=85") center/cover;position:relative}
+.map-card{position:absolute;left:20px;bottom:20px;background:#fff;padding:20px;max-width:300px;box-shadow:var(--shadow)}
+.contact-card{background:var(--ink);color:#fff;padding:45px}.contact-card h2{font-size:3rem;margin:10px 0 20px}.contact-card p{color:#c8c0b7}.contact-links{display:grid;gap:13px;margin-top:25px}.socials{display:flex;gap:10px;margin-top:30px}.socials a{border:1px solid #4a453e;padding:10px 14px;border-radius:50%}
+.footer{padding:30px 0;background:#0f0e0c;color:#b9b1a7}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer b{font-family:"Playfair Display",serif;color:#fff}
+.overlay{position:fixed;inset:0;background:rgba(10,8,6,.6);z-index:100;display:none;align-items:flex-end;justify-content:flex-end}.overlay.show{display:flex}
+.cart-drawer{width:min(460px,100%);height:100%;background:#fffaf3;padding:28px;overflow:auto}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.close{border:0;background:none;font-size:1.7rem}
+.cart-item{display:grid;grid-template-columns:1fr auto;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff}
+.cart-summary{margin-top:25px;display:grid;gap:10px}.bill-line{display:flex;justify-content:space-between}.grand{font-weight:800;font-size:1.25rem;padding-top:12px;border-top:1px solid var(--line)}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;padding:13px 18px;border-radius:10px;z-index:200;transform:translateY(30px);opacity:0;pointer-events:none;transition:.3s}.toast.show{transform:none;opacity:1}
+.modal{position:fixed;inset:0;background:rgba(10,8,6,.6);z-index:120;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modal-box{background:#fffaf3;padding:32px;max-width:500px;width:100%;position:relative}.modal-box h2{font-size:2.2rem;margin:10px 0}.success-icon{font-size:2.5rem;color:var(--sage)}
+@media(max-width:900px){
+ .nav-links{display:none}.menu-toggle{display:block}.nav-actions .btn{display:none}
+ .story-grid,.booking-grid,.location-grid,.experience-grid{grid-template-columns:1fr}
+ .story-img{height:420px}.menu-grid{grid-template-columns:1fr 1fr}.review-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .hero{min-height:700px;padding-top:130px}.hero h1{font-size:3.4rem}.hero-meta{gap:15px}
+ .section{padding:70px 0}.section-head{display:block}.section-head p{margin-top:15px}
+ .menu-grid{grid-template-columns:1fr}.signature,.experience-cards{grid-template-columns:1fr}
+ .story-copy h2,.booking-copy h2,.experience h2,.contact-card h2{font-size:2.5rem}
+ .form-grid{grid-template-columns:1fr}.full{grid-column:auto}
+ .footer-inner{display:block}.footer-inner > *{margin-bottom:10px}
+}
+
+/* ---------- Premium 3D motion layer ---------- */
+body{overflow-x:hidden;perspective:1400px}
+.hero{isolation:isolate;transform-style:preserve-3d}
+.hero:after{content:"";position:absolute;width:420px;height:420px;right:-90px;top:110px;border-radius:50%;background:radial-gradient(circle,rgba(228,196,140,.25),rgba(169,71,44,.08) 42%,transparent 70%);filter:blur(4px);pointer-events:none;transform:translateZ(70px);animation:floatOrb 7s ease-in-out infinite}
+.hero-content{transform-style:preserve-3d}
+.hero-content>*{transform:translateZ(28px)}
+.hero h1{letter-spacing:-.035em;text-shadow:0 12px 35px rgba(0,0,0,.28)}
+.btn{position:relative;transform-style:preserve-3d;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.btn:hover{transform:translateY(-4px) translateZ(8px)}
+.btn-primary{box-shadow:0 10px 0 rgba(107,39,25,.35),0 18px 35px rgba(0,0,0,.12)}
+.btn-primary:hover{box-shadow:0 6px 0 rgba(107,39,25,.35),0 22px 45px rgba(0,0,0,.2)}
+.story-img,.booking-form,.review,.stat,.map,.contact-card,.exp-card,.menu-card{transform-style:preserve-3d;will-change:transform}
+.story-img{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s;position:relative}
+.story-img:after{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.35);border-radius:2px 52px 2px 52px;transform:translateZ(35px);pointer-events:none}
+.menu-card{position:relative;transition:transform .2s ease-out,box-shadow .3s}
+.menu-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,20%),rgba(255,255,255,.45),transparent 32%);opacity:0;z-index:3;pointer-events:none;transition:opacity .25s}
+.menu-card:hover:before{opacity:1}
+.food-img{transform:translateZ(12px) scale(1.01);transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s}
+.menu-card:hover .food-img{transform:translateZ(22px) scale(1.055);filter:saturate(1.08)}
+.menu-body{position:relative;z-index:4;transform:translateZ(18px)}
+.add-btn{transition:transform .22s,background .22s,color .22s;box-shadow:0 5px 0 rgba(23,20,15,.12)}
+.add-btn:hover{transform:translateY(-3px) translateZ(6px);box-shadow:0 9px 15px rgba(23,20,15,.12)}
+.exp-card{transition:transform .3s ease,box-shadow .3s;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.exp-card:hover{transform:translateY(-8px) rotateX(2deg) rotateY(-2deg) translateZ(12px);box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.exp-card:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.16),transparent 35%);transform:translateX(-120%);transition:transform .7s;z-index:1}
+.exp-card:hover:before{transform:translateX(120%)}
+.review{transition:transform .3s,box-shadow .3s}
+.review:hover{transform:translateY(-8px) rotateX(2deg);box-shadow:0 25px 55px rgba(38,28,18,.14)}
+.stat{transition:transform .3s,box-shadow .3s}
+.stat:hover{transform:translateY(-6px) translateZ(12px) rotateX(2deg);box-shadow:0 18px 35px rgba(38,28,18,.1)}
+.booking-form{transition:transform .45s,box-shadow .45s}
+.booking-form:hover{transform:translateY(-5px) rotateY(-1deg);box-shadow:0 30px 70px rgba(38,28,18,.16)}
+.contact-card{box-shadow:0 25px 60px rgba(0,0,0,.18);transition:transform .45s}
+.contact-card:hover{transform:translateY(-6px) rotateY(1.5deg)}
+.map{box-shadow:0 25px 60px rgba(38,28,18,.14);transition:transform .45s}
+.map:hover{transform:translateY(-5px) rotateY(-1deg)}
+.section-head h2,.story-copy h2,.booking-copy h2,.experience h2,.contact-card h2{transform-style:preserve-3d;transition:transform .35s}
+.section-head h2:hover,.story-copy h2:hover,.booking-copy h2:hover,.experience h2:hover,.contact-card h2:hover{transform:translateZ(10px)}
+.reveal{opacity:0;transform:translateY(45px) rotateX(5deg);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.depth-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.16);transform:translateZ(45px);font-size:.78rem}
+@keyframes floatOrb{0%,100%{transform:translate3d(0,0,70px) scale(1)}50%{transform:translate3d(-35px,25px,95px) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+@media(max-width:600px){.hero:after{width:260px;height:260px;right:-100px;top:90px}.hero-content>*{transform:translateZ(10px)}.depth-chip{font-size:.7rem}}
+
+</style>
+</head>
+<body>
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="logo" href="#home">Roots <span>&</span> Revelry</a>
+    <nav class="nav-links">
+      <a href="#story">Our Story</a><a href="#menu">Menu</a><a href="#experience">Experience</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="cart-pill" onclick="openCart()">🛒 <span id="cartCount">0</span></button>
+      <a class="btn btn-primary" href="#booking">Book a Table</a>
+      <button class="menu-toggle" onclick="toggleNav()">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="eyebrow depth-chip">✦ Indian soul · global table</div>
+    <h1>Come hungry.<br><em>Leave inspired.</em></h1>
+    <p class="hero-copy">A contemporary dining room where Indian roots meet flavours from around the world — crafted with local ingredients, bold spices and a little bit of mischief.</p>
+    <div class="hero-buttons">
+      <a class="btn btn-primary" href="#menu">Explore the Menu →</a>
+      <a class="btn btn-light" href="#booking">Reserve Your Table</a>
+    </div>
+    <div class="hero-meta">
+      <div><strong>Tue–Sun</strong>12 PM – 11 PM</div>
+      <div><strong>Kitchen</strong>12 PM – 10:30 PM</div>
+      <div><strong>Location</strong>Bhopal, Madhya Pradesh</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="story">
+  <div class="container story-grid">
+    <div class="story-img reveal"></div>
+    <div class="story-copy reveal">
+      <div class="eyebrow">The Roots & Revelry story</div>
+      <h2>Tradition, with room to play.</h2>
+      <p>Roots & Revelry is built around a simple idea: Indian food has always travelled, borrowed, evolved and surprised us. So why shouldn't dinner do the same?</p>
+      <p>Our menu moves from familiar Indian comfort food to playful Chinese, Italian, Mexican and pan-Asian plates — while keeping Indian produce, spices and hospitality at its heart.</p>
+      <div class="signature">
+        <div class="stat"><strong>25+</strong><span>signature plates</span></div>
+        <div class="stat"><strong>4</strong><span>global cuisines</span></div>
+        <div class="stat"><strong>1</strong><span>very happy table</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section menu-section" id="menu">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="eyebrow">Eat well, stay awhile</div><h2>Our menu</h2></div>
+      <p>Comforting classics, modern favourites and global cravings — all made to share, savour and order again.</p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-cat="all">All</button>
+      <button class="filter" data-cat="indian">Indian</button>
+      <button class="filter" data-cat="asian">Asian</button>
+      <button class="filter" data-cat="italian">Italian</button>
+      <button class="filter" data-cat="mexican">Mexican</button>
+      <button class="filter" data-cat="dessert">Desserts</button>
+      <button class="filter" data-cat="drinks">Drinks</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<section class="section experience" id="experience">
+  <div class="container experience-grid">
+    <div>
+      <div class="eyebrow">More than a meal</div>
+      <h2>Made for long conversations.</h2>
+      <p>Warm lights, earthy textures, music that knows when to stay quiet and food worth lingering over.</p>
+      <br><a class="btn btn-light" href="#booking">Plan your evening</a>
+    </div>
+    <div class="experience-cards">
+      <div class="exp-card reveal" style="background-image:url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=900&q=85')"><div><h3>Intimate dinners</h3><p>Slow evenings. Good wine. Better stories.</p></div></div>
+      <div class="exp-card reveal" style="background-image:url('https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=85')"><div><h3>Celebrations</h3><p>Birthdays, milestones & everything between.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section booking" id="booking">
+  <div class="container booking-grid">
+    <div class="booking-copy reveal">
+      <div class="eyebrow">Reserve your table</div>
+      <h2>Your table is waiting.</h2>
+      <p>Choose a date, time and party size. This demo reservation form confirms instantly on the front end and can later be connected to a real booking provider.</p>
+      <div class="info-list">
+        <div class="info-row"><div class="info-icon">🕐</div><div><b>Opening hours</b><br>Tue–Sun · 12 PM–11 PM<br>Monday · Closed</div></div>
+        <div class="info-row"><div class="info-icon">📍</div><div><b>Find us</b><br>Arera Colony, Bhopal, Madhya Pradesh</div></div>
+        <div class="info-row"><div class="info-icon">☎</div><div><b>Reservations</b><br>+91 98765 43210</div></div>
+      </div>
+    </div>
+    <form class="booking-form reveal" id="bookingForm">
+      <div class="form-grid">
+        <div class="field"><label>Name</label><input id="guestName" required placeholder="Your name"></div>
+        <div class="field"><label>Phone</label><input required type="tel" placeholder="+91"></div>
+        <div class="field"><label>Date</label><input required id="bookDate" type="date"></div>
+        <div class="field"><label>Time</label><select required><option value="">Select time</option><option>12:30 PM</option><option>1:30 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option><option>10:00 PM</option></select></div>
+        <div class="field"><label>Guests</label><select required><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option><option>7+ guests</option></select></div>
+        <div class="field"><label>Occasion</label><select><option>Just dinner</option><option>Birthday</option><option>Anniversary</option><option>Business dinner</option><option>Other</option></select></div>
+        <div class="field full"><label>Special request</label><textarea rows="3" placeholder="Window seat, celebration note, allergies..."></textarea></div>
+      </div>
+      <button class="btn btn-primary" style="width:100%">Confirm Reservation</button>
+    </form>
+  </div>
+</section>
+
+<section class="section reviews" id="reviews">
+  <div class="container">
+    <div class="section-head"><div><div class="eyebrow">Kind words</div><h2>From our tables</h2></div><p>A few things guests have said after spending an evening with us.</p></div>
+    <div class="review-grid">
+      <article class="review reveal"><div class="stars">★★★★★</div><p>“The food feels familiar and completely new at the same time. The paneer tacos were unexpectedly brilliant.”</p><small>— Aanya S. · Bhopal</small></article>
+      <article class="review reveal"><div class="stars">★★★★★</div><p>“Beautiful interiors, generous portions and genuinely thoughtful service. Perfect for a relaxed dinner.”</p><small>— Rohan M. · Indore</small></article>
+      <article class="review reveal"><div class="stars">★★★★★</div><p>“We came for the butter chicken, stayed for the tiramisu. The cocktails and ambience sealed the deal.”</p><small>— Meera K. · Delhi</small></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="visit">
+  <div class="container location-grid">
+    <div class="map reveal">
+      <div class="map-card"><div class="eyebrow">Come say hello</div><h3>Roots & Revelry</h3><p>Arera Colony, Bhopal<br>Madhya Pradesh, India</p><br><a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Arera+Colony+Bhopal" target="_blank">Open in Maps ↗</a></div>
+    </div>
+    <div class="contact-card reveal">
+      <div class="eyebrow">Visit · order · connect</div>
+      <h2>Let's make dinner a memory.</h2>
+      <p>For large groups, private dinners and catering enquiries, reach out directly.</p>
+      <div class="contact-links">
+        <a href="tel:+919876543210">☎ +91 98765 43210</a>
+        <a href="mailto:hello@rootsandrevelry.in">✉ hello@rootsandrevelry.in</a>
+        <span>⌖ Arera Colony, Bhopal</span>
+      </div>
+      <div class="socials"><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="WhatsApp">wa</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer"><div class="container footer-inner"><div><b>Roots & Revelry</b> · Indian soul, global table.</div><div>© 2026 Roots & Revelry. All rights reserved.</div></div></footer>
+
+<div class="overlay" id="cartOverlay" onclick="closeCart(event)">
+  <aside class="cart-drawer" onclick="event.stopPropagation()">
+    <div class="drawer-head"><h2>Your order</h2><button class="close" onclick="closeCart()">×</button></div>
+    <div id="cartItems"></div>
+    <div class="cart-summary" id="cartSummary"></div>
+    <button class="btn btn-primary" style="width:100%;margin-top:20px" onclick="checkout()">Place Order</button>
+  </aside>
+</div>
+
+<div class="modal" id="bookingModal">
+  <div class="modal-box">
+    <button class="close" style="position:absolute;right:18px;top:12px" onclick="closeBooking()">×</button>
+    <div class="success-icon">✓</div>
+    <div class="eyebrow">Reservation confirmed</div>
+    <h2>See you at Roots & Revelry.</h2>
+    <p id="bookingMessage"></p>
+    <br><button class="btn btn-dark" onclick="closeBooking()">Done</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const menu = [
+ {id:1,cat:"indian",name:"R&R Butter Chicken",price:429,img:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80",desc:"Charred chicken, tomato makhani, kasuri methi.",tags:["Non-veg","Signature"]},
+ {id:2,cat:"indian",name:"Truffle Paneer Tikka",price:349,img:"https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=80",desc:"Smoked paneer, truffle cream, pickled onion.",tags:["Veg","Gluten-free"]},
+ {id:3,cat:"indian",name:"Dal Makhani Royale",price:319,img:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80",desc:"Slow-cooked black lentils, cultured butter.",tags:["Veg","Chef's pick"]},
+ {id:4,cat:"indian",name:"Burrata Biryani",price:399,img:"https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=900&q=80",desc:"Aromatic basmati, saffron, vegetables, burrata.",tags:["Veg","Signature"]},
+ {id:5,cat:"asian",name:"Chilli Garlic Noodles",price:299,img:"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80",desc:"Wok-tossed noodles, garlic, spring onion, sesame.",tags:["Veg","Spicy"],spicy:true},
+ {id:6,cat:"asian",name:"Crispy Lotus Stem",price:279,img:"https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=900&q=80",desc:"Honey chilli glaze, sesame and toasted cashew.",tags:["Veg","Trending"]},
+ {id:7,cat:"italian",name:"Truffle Mushroom Pizza",price:449,img:"https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=80",desc:"Wild mushrooms, mozzarella, truffle oil.",tags:["Veg","Chef's pick"]},
+ {id:8,cat:"italian",name:"Pink Sauce Penne",price:379,img:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=80",desc:"Tomato cream, basil, parmesan and chilli.",tags:["Veg"]},
+ {id:9,cat:"mexican",name:"Paneer Tikka Tacos",price:329,img:"https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=900&q=80",desc:"Charred paneer, pico, chipotle crema, soft tacos.",tags:["Veg","Spicy"],spicy:true},
+ {id:10,cat:"mexican",name:"Mexican Burrito Bowl",price:349,img:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80",desc:"Cilantro rice, beans, corn, salsa and guacamole.",tags:["Vegan","Gluten-free"]},
+ {id:11,cat:"dessert",name:"Saffron Tiramisu",price:299,img:"https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=900&q=80",desc:"Mascarpone, espresso, saffron and cardamom.",tags:["Veg","Signature"]},
+ {id:12,cat:"dessert",name:"Gulab Jamun Cheesecake",price:289,img:"https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80",desc:"Creamy cheesecake, warm gulab jamun, pistachio.",tags:["Veg","Trending"]},
+ {id:13,cat:"drinks",name:"Kokum Spritz",price:249,img:"https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=80",desc:"Kokum, citrus, mint and sparkling water.",tags:["Non-alcoholic","Refreshing"]},
+ {id:14,cat:"drinks",name:"Masala Cold Brew",price:219,img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80",desc:"Cold brew, jaggery, cardamom and a spice finish.",tags:["Cold","House special"]}
+];
+let cart = JSON.parse(localStorage.getItem("rr-cart") || "{}");
+const money = n => "₹" + n.toLocaleString("en-IN");
+function renderMenu(cat="all"){
+ const grid=document.getElementById("menuGrid");
+ grid.innerHTML=menu.filter(x=>cat==="all"||x.cat===cat).map(x=>`
+ <article class="menu-card reveal">
+  <div class="food-img" style="background-image:url('${x.img}')"></div>
+  <div class="menu-body"><div class="menu-top"><h3>${x.name}</h3><span class="price">${money(x.price)}</span></div>
+  <p>${x.desc}</p><div class="tags">${x.tags.map(t=>`<span class="tag ${t==="Spicy"?"spicy":""}">${t}</span>`).join("")}</div>
+  <button class="add-btn" onclick="addToCart(${x.id})">+ Add to order</button></div>
+ </article>`).join("");
+}
+function addToCart(id){cart[id]=(cart[id]||0)+1;saveCart();toast("Added to your order");}
+function saveCart(){localStorage.setItem("rr-cart",JSON.stringify(cart));updateCart();}
+function updateCart(){
+ const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById("cartCount").textContent=count;
+ const items=document.getElementById("cartItems");
+ if(!count){items.innerHTML="<p style='color:#746d63;padding:25px 0'>Your cart is waiting for something delicious.</p>";document.getElementById("cartSummary").innerHTML="";return}
+ let subtotal=0;
+ items.innerHTML=Object.entries(cart).map(([id,q])=>{const x=menu.find(m=>m.id==id);subtotal+=x.price*q;return `<div class="cart-item"><div><b>${x.name}</b><div style="color:#746d63">${money(x.price)} × ${q}</div></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button><b>${q}</b><button onclick="changeQty(${id},1)">+</button></div></div>`}).join("");
+ const gst=Math.round(subtotal*.05),pack=count*10,total=subtotal+gst+pack;
+ document.getElementById("cartSummary").innerHTML=`<div class="bill-line"><span>Subtotal</span><b>${money(subtotal)}</b></div><div class="bill-line"><span>GST (5%)</span><b>${money(gst)}</b></div><div class="bill-line"><span>Packaging</span><b>${money(pack)}</b></div><div class="bill-line grand"><span>Total</span><b>${money(total)}</b></div>`;
+}
+function changeQty(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];saveCart()}
+function openCart(){document.getElementById("cartOverlay").classList.add("show");updateCart()}
+function closeCart(e){if(!e||e.target===document.getElementById("cartOverlay"))document.getElementById("cartOverlay").classList.remove("show")}
+function checkout(){if(!Object.keys(cart).length){toast("Add something to your order first");return}toast("Demo order created — connect a payment/order backend here.")}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderMenu(b.dataset.cat)}));
+document.getElementById("bookingForm").addEventListener("submit",e=>{e.preventDefault();const name=document.getElementById("guestName").value;const date=document.getElementById("bookDate").value;document.getElementById("bookingMessage").textContent=`Thanks, ${name}. Your table request for ${date} has been received. This demo confirms on the front end; connect your booking provider/backend to make it live.`;document.getElementById("bookingModal").classList.add("show");});
+function closeBooking(){document.getElementById("bookingModal").classList.remove("show")}
+function toggleNav(){document.querySelector(".nav-links").classList.toggle("mobile-show")}
+
+document.getElementById("bookDate").min=new Date().toISOString().split("T")[0];
+
+// Premium 3D card tilt + cursor spotlight
+function enable3DTilt(){
+ document.querySelectorAll('.menu-card,.review,.stat,.exp-card,.story-img,.booking-form,.map,.contact-card').forEach(card=>{
+   if(card.dataset.tiltReady) return;
+   card.dataset.tiltReady='1';
+   card.addEventListener('pointermove',e=>{
+     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+     const r=card.getBoundingClientRect();
+     const x=(e.clientX-r.left)/r.width-.5;
+     const y=(e.clientY-r.top)/r.height-.5;
+     const intensity=card.classList.contains('menu-card')?7:4;
+     card.style.transform=`perspective(900px) rotateX(${-y*intensity}deg) rotateY(${x*intensity}deg) translateY(-4px) translateZ(5px)`;
+     card.style.setProperty('--mx',`${(x+.5)*100}%`);
+     card.style.setProperty('--my',`${(y+.5)*100}%`);
+   });
+   card.addEventListener('pointerleave',()=>{card.style.transform='';});
+ });
+}
+
+// Scroll reveal gives the page a modern layered feel.
+const revealObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target);}});
+},{threshold:.12});
+function enableReveal(){document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));}
+
+// Gentle hero parallax — desktop only.
+const hero=document.querySelector('.hero');
+hero.addEventListener('pointermove',e=>{
+ if(window.innerWidth<900 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const r=hero.getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+ const content=hero.querySelector('.hero-content');
+ content.style.transform=`translate3d(${x*10}px,${y*7}px,0)`;
+});
+hero.addEventListener('pointerleave',()=>hero.querySelector('.hero-content').style.transform='');
+
+renderMenu();updateCart();
+enable3DTilt();enableReveal();
+
+</script>
+</body>
+</html>
